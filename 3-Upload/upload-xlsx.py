@@ -8,19 +8,17 @@ import psycopg2
 import pandas as pd
 from io import StringIO
 
-# Read the connection parameters from a text file
 with open(r'C:\Users\Public\CLDB\cldb_params.txt', 'r', encoding='utf-8') as f:  # --- ToDo: change to your path
     lines = [line.strip() for line in f]
 DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD = lines
 
-# Connection mode
 DB_OPTIONS = "target_session_attrs=read-write"
 
 # Directory containing the .xlsx files
 xlsx_directory = r"C:\Users\Public\CLDB\upload\4-final"  # --- ToDo: change to your path
 
-
 def copy_xlsx_to_table(conn, xlsx_file, table_name):
+
     df = pd.read_excel(xlsx_file)
 
     # Convert float columns with integer values to nullable integer types

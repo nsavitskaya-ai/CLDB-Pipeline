@@ -24,6 +24,7 @@ def update_table_from_excel(conn, xlsx_file, table_name):
 
     # Getting datatypes
     with conn.cursor() as cur:
+
         # Looking for id column
         cur.execute(f"""
             SELECT kcu.column_name
